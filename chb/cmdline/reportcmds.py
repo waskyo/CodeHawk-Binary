@@ -735,6 +735,8 @@ def report_proofobligations(args: argparse.Namespace) -> NoReturn:
     xdetails: bool = args.details
     xoutput: Optional[str] = args.output
     xjson: bool = args.json or (xoutput is not None)
+    only_include: set[str] = set(args.only_include)
+
     try:
         (path, xfile) = UC.get_path_filename(xname)
         UF.check_analysis_results(path, xfile)
@@ -779,6 +781,8 @@ def report_proofobligations(args: argparse.Namespace) -> NoReturn:
 
     for fn in app.functions.values():
         faddr = fn.faddr
+        if only_include and faddr not in only_include:
+            continue
         fn_counts[faddr] = {}
         fn_open_pos[faddr] = {}
         fn_detail_pos[faddr] = {}

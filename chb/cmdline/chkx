@@ -1332,6 +1332,12 @@ def parse() -> argparse.Namespace:
         default=False,
         help="include status message for each open proof obligation (implies --open)")
     report_proofobligations.add_argument(
+        "--only_include",
+        nargs="*",
+        default=[],
+        help="Only include proof obligations for the passed function addresses"
+    )
+    report_proofobligations.add_argument(
         "--json",
         action="store_true",
         default=False,
